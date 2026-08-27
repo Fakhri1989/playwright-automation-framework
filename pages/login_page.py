@@ -15,8 +15,4 @@ class LoginPage:
         self.password_input.fill(password)
         self.login_button.click()
 
-# ==========================================
-# 🧠 INSTRUCTOR NOTES: 
-# ==========================================
-# Remind students that POM files NEVER contain assertions (expect).
-# They only contain Locators (in __init__) and Actions (methods).
+#new comment
