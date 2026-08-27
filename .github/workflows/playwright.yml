@@ -1,0 +1,41 @@
+# ==========================================
+# FILE: .github/workflows/playwright.yml
+# ==========================================
+name: Playwright Tests
+
+on:
+  push:
+    branches: [ main, feature/* ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install pytest playwright pytest-playwright python-dotenv allure-pytest
+          python -m playwright install --with-deps chromium
+
+      - name: Run Pytest with Allure
+        env:
+          SAUCE_USERNAME: ${{ secrets.SAUCE_USERNAME }}
+          SAUCE_PASSWORD: ${{ secrets.SAUCE_PASSWORD }}
+          BASE_URL: ${{ secrets.BASE_URL }}
+        run: pytest tests/ --alluredir=allure-results
+
+      - name: Upload Allure Report Artifact
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: allure-report-results
+          path: allure-results/
